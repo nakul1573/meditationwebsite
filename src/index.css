@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Core Color Palette */
+  --color-bg-primary: #0F172A; /* Deep Navy */
+  --color-bg-secondary: #4C1D95; /* Midnight Purple */
+  --color-accent-soft: #C4B5FD; /* Soft Lavender */
+  --color-text-light: #F5EBDD; /* Warm Beige */
+  --color-gold: #D4AF37; /* Subtle Gold */
+  
+  /* Typography */
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'Outfit', sans-serif;
+  
+  /* Spatial System */
+  --nav-height: 80px;
+  --spacing-section: 6rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-light);
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* Soft cosmic background gradient base */
+  background: radial-gradient(circle at top right, var(--color-bg-secondary) 0%, var(--color-bg-primary) 50%);
+  background-attachment: fixed;
+}
+
+/* Typography Base Elements */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+
+p {
+  font-size: 1.05rem;
+  opacity: 0.9;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--color-gold);
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+/* Global Utilities */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section {
+  padding: var(--spacing-section) 0;
+}
+
+.text-gold {
+  color: var(--color-gold);
+}
+
+.text-lavender {
+  color: var(--color-accent-soft);
+}
+
+/* Smooth Fade-in Utilities (To be hooked up with Intersection Observer) */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Global Button Styles */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  border-radius: 30px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-gold), #b39121);
+  color: var(--color-bg-primary);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+  transform: translateY(-2px);
+  color: var(--color-bg-primary);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-text-light);
+  border: 1px solid var(--color-accent-soft);
+}
+
+.btn-outline:hover {
+  background: rgba(196, 181, 253, 0.1);
+  border-color: var(--color-text-light);
+  box-shadow: 0 0 15px rgba(196, 181, 253, 0.2);
+  transform: translateY(-2px);
+}
